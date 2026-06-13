@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ferdaus Shop - প্রিমিয়াম হেয়ার কেয়ার</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: white;
+            position: relative;
+        }
+
+        /* অ্যানিমেটেড ব্যাকগ্রাউন্ড */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .circle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,107,107,0.15), transparent);
+            border-radius: 50%;
+            animation: float 25s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%,100%{ transform: translate(0,0) scale(1); opacity: 0.3; }
+            33%{ transform: translate(80px,-50px) scale(1.1); opacity: 0.6; }
+            66%{ transform: translate(-60px,40px) scale(0.9); opacity: 0.4; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* গ্লাসমরফিজম হেডার */
+        .header {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 35px;
+            padding: 18px 35px;
+            margin-bottom: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .logo h1 {
+            font-size: 30px;
+            background: linear-gradient(135deg, #fff, #ff6b6b, #ee5a24);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        .logo p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 1px;
+        }
+        .orders-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        .orders-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255,107,107,0.5);
+        }
+
+        /* হিরো ব্যানার */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(255,107,107,0.2), rgba(238,90,36,0.15));
+            backdrop-filter: blur(10px);
+            border-radius: 35px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,107,107,0.3);
+            animation: borderGlow 3s infinite;
+        }
+        @keyframes borderGlow {
+            0%,100%{ border-color: rgba(255,107,107,0.3); box-shadow: 0 0 20px rgba(255,107,107,0.1); }
+            50%{ border-color: rgba(255,107,107,0.8); box-shadow: 0 0 40px rgba(255,107,107,0.3); }
+        }
+        .hero-banner h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+        .hero-banner p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .support-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(37, 211, 102, 0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 20px;
+            border: 1px solid #25D366;
+        }
+        .support-card i {
+            font-size: 24px;
+            color: #25D366;
+        }
+
+        /* সেকশন টাইটেল */
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 30px;
+            padding-left: 18px;
+            border-left: 5px solid #ff6b6b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* প্রোডাক্ট গ্রিড */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .product-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 22px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transition: left 0.6s;
+        }
+        .product-card:hover::before {
+            left: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            border-color: #ff6b6b;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+        }
+        .badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .product-img {
+            width: 100%;
+            height: 210px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 18px;
+            transition: transform 0.3s;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.02);
+        }
+        .product-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .product-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+        .feature {
+            background: rgba(255,107,107,0.2);
+            padding: 5px 12px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .price {
+            font-size: 30px;
+            font-weight: 800;
+            color: #ff6b6b;
+            margin: 14px 0;
+        }
+        .old-price {
+            font-size: 16px;
+            color: rgba(255,255,255,0.4);
+            text-decoration: line-through;
+            margin-left: 10px;
+            font-weight: normal;
+        }
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .buy-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255,107,107,0.5);
+        }
+
+        /* মোডাল */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            max-width: 550px;
+            width: 90%;
+            padding: 35px;
+            border-radius: 35px;
+            border: 1px solid rgba(255,107,107,0.4);
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .close {
+            position: absolute;
+            right: 22px;
+            top: 22px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #ff6b6b;
+            transition: transform 0.3s;
+        }
+        .close:hover {
+            transform: rotate(90deg);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            background: rgba(255,255,255,0.15);
+        }
+        .payment-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+        }
+        .order-item {
+            background: rgba(255,255,255,0.06);
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .order-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            padding: 10px 22px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            margin-top: 12px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 3px 12px rgba(37,211,102,0.4);
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 14px 28px;
+            border-radius: 60px;
+            z-index: 1100;
+            animation: slideUp 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .payment-numbers {
+            background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(238,90,36,0.1));
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,107,107,0.3);
+        }
+        .payment-numbers h4 {
+            margin-bottom: 12px;
+            color: #ff6b6b;
+            font-size: 18px;
+        }
+        .payment-number {
+            font-size: 24px;
+            font-weight: bold;
+            background: #0f0c29;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 60px;
+            margin: 8px;
+            font-family: monospace;
+            letter-spacing: 1px;
+            border: 1px solid #ff6b6b;
+        }
+        .copy-btn {
+            background: #ff6b6b;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+        .copy-btn:hover {
+            background: #ee5a24;
+        }
+        .whatsapp-note {
+            background: rgba(37, 211, 102, 0.15);
+            border: 1px solid #25D366;
+            border-radius: 20px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .hero-banner h2 { font-size: 24px; }
+            .hero-banner p { font-size: 14px; }
+            .section-title { font-size: 24px; }
+            .payment-number { font-size: 18px; }
+            .logo h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation" id="bgAnimation"></div>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <h1><i class="fas fa-store"></i> Ferdaus Shop</h1>
+            <p>প্রিমিয়াম হেয়ার কেয়ার প্রোডাক্ট</p>
+        </div>
+        <button class="orders-btn" onclick="showMyOrders()">
+            <i class="fas fa-box"></i> আমার অর্ডার
+            <span style="background: rgba(255,255,255,0.2); padding: 2px 10px; border-radius: 50px;" id="orderCount">0</span>
+        </button>
+    </div>
+
+    <!-- হিরো ব্যানার -->
+    <div class="hero-banner">
+        <h2>🔥 প্রিমিয়াম হেয়ার কেয়ার প্রোডাক্ট 🔥</h2>
+        <p>পেমেন্ট করার পর হোয়াটসঅ্যাপে ডাউনলোড লিংক পেয়ে যান</p>
+        <div class="support-card">
+            <i class="fab fa-whatsapp"></i>
+            <span><strong>সাপোর্ট:</strong> 01708047356</span>
+            <i class="fas fa-headset"></i>
+        </div>
+    </div>
+
+    <h2 class="section-title"><i class="fas fa-crown"></i> জনপ্রিয় প্রোডাক্টসমূহ</h2>
+    <div class="products-grid" id="productsGrid"></div>
+
+    <div class="footer">
+        <p>© 2024 Ferdaus Shop - নিরাপদ ও বিশ্বস্ত ডিজিটাল শপ</p>
+        <p style="margin-top: 8px; font-size: 11px;">পেমেন্ট সফল হলে হোয়াটসঅ্যাপে লিংক পাঠানো হয়</p>
+    </div>
+</div>
+
+<!-- অর্ডার মোডাল -->
+<div id="ordersModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeOrdersModal()">&times;</span>
+        <h2 style="margin-bottom: 25px;"><i class="fas fa-shopping-bag"></i> আমার অর্ডার সমূহ</h2>
+        <div id="ordersList"></div>
+    </div>
+</div>
+
+<!-- পেমেন্ট মোডাল -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closePaymentModal()">&times;</span>
+        <h2 style="margin-bottom: 20px;"><i class="fas fa-credit-card"></i> পেমেন্ট করুন</h2>
+        <div id="paymentFormContainer"></div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getDatabase, ref, push, set, get, child } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    
+    const firebaseConfig = {
+        apiKey: "AIzaSyC4BY2ByPTcbi9t6Xnj5KU0184P4B5iX9Q",
+        authDomain: "ferdaus-shop-fb9eb.firebaseapp.com",
+        databaseURL: "https://ferdaus-shop-fb9eb-default-rtdb.firebaseio.com",
+        projectId: "ferdaus-shop-fb9eb",
+        storageBucket: "ferdaus-shop-fb9eb.firebasestorage.app",
+        messagingSenderId: "656113838487",
+        appId: "1:656113838487:web:d0b56c75d6e22d8634bcd2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    console.log("✅ Firebase connected!");
+
+    // কনফিগারেশন
+    const PAYMENT_NUMBER = "01310149099";
+    const SUPPORT_NUMBER = "01708047356";
+    const SHOP_NAME = "Ferdaus Shop";
+    
+    // প্রোডাক্ট
+    const products = [
+        {
+            id: 1,
+            name: "কাপোয়েট হেয়ার প্রিপ ক্রিম",
+            desc: "টॉवेসল শর্মারোগ ৩ কলাশার প্রেপ ক্রি | চুল পড়া বন্ধ ও নতুন চুল গজাতে সাহায্য করে",
+            price: 150,
+            oldPrice: 300,
+            badge: "বেস্টসেলার",
+            features: ["✓ কাপিসাইন্ড ক্রিম নিটিড", "✓ 100% মনিটক্টেকশন", "✓ ২৮+ কাপিসাইল্ড নিটিড"],
+            driveLink: "https://drive.google.com/drive/folders/KAPOYET_VIDEO_001",
+            videoCount: "১২টি ভিডিও"
+        },
+        {
+            id: 2,
+            name: "কাপোয়েট জুই প্রিলিয়ায়",
+            desc: "বুড়ে ক্ষেপ বাত্তে - সী হল্টেড, বল্টেড, লেটিক্স যুক্ত ফর্মুলা",
+            price: 150,
+            oldPrice: 350,
+            badge: "হট",
+            features: ["✓ 100% কাপোয়েট", "✓ সী হল্টেড", "✓ বল্টেড ফর্মুলা", "✓ লেটিক্স যুক্ত"],
+            driveLink: "https://drive.google.com/drive/folders/KAPOYET_VIDEO_002",
+            videoCount: "১৫টি ভিডিও"
+        },
+        {
+            id: 3,
+            name: "হেয়ার গ্রোথ অয়েল কম্বো",
+            desc: "প্রাকৃতিক উপাদানে তৈরি, ৭ দিনেই ফলাফল",
+            price: 250,
+            oldPrice: 500,
+            badge: "-৫০%",
+            features: ["✓ 100% অর্গানিক", "✓ কেমিক্যাল ফ্রি", "✓ সব ধরনের চুলের জন্য"],
+            driveLink: "https://drive.google.com/drive/folders/HAIR_OIL_VIDEO",
+            videoCount: "১০টি ভিডিও"
+        }
+    ];
+
+    let allOrders = JSON.parse(localStorage.getItem('ferdausOrders') || '[]');
+
+    function updateOrderCount() {
+        document.getElementById('orderCount').innerText = allOrders.length;
+    }
+
+    function displayProducts() {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = products.map(p => `
+            <div class="product-card">
+                <div class="badge">🔥 ${p.badge}</div>
+                <div class="product-img">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3 class="product-title">${p.name}</h3>
+                <p class="product-desc">${p.desc}</p>
+                <div class="features">
+                    ${p.features.map(f => `<span class="feature">${f}</span>`).join('')}
+                </div>
+                <div class="price">
+                    ৳${p.price}
+                    <span class="old-price">৳${p.oldPrice}</span>
+                </div>
+                <div style="font-size: 11px; color: #ff6b6b; margin-bottom: 10px;">
+                    📹 ${p.videoCount} | ⚡ লাইফটাইম অ্যাক্সেস
+                </div>
+                <button class="buy-btn" onclick="startPayment(${p.id})">
+                    <i class="fas fa-shopping-cart"></i> এখনি কিনুন
+                </button>
+            </div>
+        `).join('');
+    }
+
+    window.copyNumber = function() {
+        navigator.clipboard.writeText(PAYMENT_NUMBER);
+        showToast("✅ নম্বর কপি হয়েছে: " + PAYMENT_NUMBER, "success");
+    }
+
+    window.copySupport = function() {
+        navigator.clipboard.writeText(SUPPORT_NUMBER);
+        showToast("✅ সাপোর্ট নম্বর কপি হয়েছে: " + SUPPORT_NUMBER, "success");
+    }
+
+    function sendWhatsAppMessage(phoneNumber, productName, driveLink) {
+        let whatsappNumber = phoneNumber;
+        if(whatsappNumber.startsWith('0')) whatsappNumber = '88' + whatsappNumber;
+        if(!whatsappNumber.startsWith('88')) whatsappNumber = '88' + whatsappNumber;
+        
+        const message = `🎉 অর্ডার কনফার্মেশন! - ${SHOP_NAME} 🎉
+        
+প্রিয় গ্রাহক,
+আপনার অর্ডার করা "${productName}" প্রোডাক্টের জন্য ধন্যবাদ!
+
+📥 আপনার ডাউনলোড লিংক:
+${driveLink}
+
+📹 ভিডিও টিউটোরিয়ালসমূহ
+⚡ লাইফটাইম অ্যাক্সেস
+
+সাপোর্ট: ${SUPPORT_NUMBER}
+
+ধন্যবাদ!
+${SHOP_NAME} টিম`;
+        
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        window.open(whatsappUrl, '_blank');
+        return whatsappUrl;
+    }
+
+    window.startPayment = function(productId) {
+        const product = products.find(p => p.id === productId);
+        if(!product) return;
+        
+        const modal = document.getElementById('paymentModal');
+        const container = document.getElementById('paymentFormContainer');
+        
+        container.innerHTML = `
+            <div class="payment-numbers">
+                <h4><i class="fas fa-mobile-alt"></i> পেমেন্ট পাঠানোর নম্বর</h4>
+                <div class="payment-number">
+                    ${PAYMENT_NUMBER}
+                    <button type="button" class="copy-btn" onclick="copyNumber()">
+                        <i class="fas fa-copy"></i> কপি
+                    </button>
+                </div>
+                <small style="color: #ff6b6b;">বিকাশ/নগদ/রকেট-এ পেমেন্ট করুন</small>
+            </div>
+            
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> আপনার নাম *</label>
+                    <input type="text" id="fullName" required placeholder="আপনার পুরো নাম">
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপ নম্বর *</label>
+                    <input type="tel" id="whatsappNumber" required placeholder="01XXXXXXXXX">
+                    <small style="color: #25D366;">⭐ পেমেন্ট সফল হলে এই নম্বরে লিংক যাবে</small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> বিকল্প মোবাইল নম্বর</label>
+                    <input type="tel" id="altPhone" placeholder="01XXXXXXXXX (ঐচ্ছিক)">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-wallet"></i> পেমেন্ট মেথড *</label>
+                    <select id="paymentMethod" required>
+                        <option value="">সিলেক্ট করুন</option>
+                        <option value="bkash">বিকাশ (bKash)</option>
+                        <option value="nagad">নগদ (Nagad)</option>
+                        <option value="rocket">রকেট (Rocket)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-hashtag"></i> ট্রানজেকশন আইডি *</label>
+                    <input type="text" id="transactionId" placeholder="যেমন: 8ASD9F6G5H">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-mobile-alt"></i> আপনার বিকাশ/নগদ নম্বর</label>
+                    <input type="text" id="senderNumber" placeholder="যে নম্বর থেকে পেমেন্ট করেছেন">
+                </div>
+                
+                <div class="whatsapp-note">
+                    <i class="fab fa-whatsapp" style="color: #25D366; font-size: 22px;"></i>
+                    <strong>ডেলিভারি প্রক্রিয়া:</strong><br>
+                    পেমেন্ট কনফার্ম করার পর আপনার হোয়াটসঅ্যাপ নম্বরে<br>
+                    ডাউনলোড লিংক চলে যাবে!
+                    <div style="margin-top: 10px;">
+                        <small>সাপোর্ট: ${SUPPORT_NUMBER}</small>
+                        <button type="button" class="copy-btn" onclick="copySupport()" style="margin-left: 8px;">
+                            <i class="fas fa-copy"></i> কপি
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="payment-btn">
+                    <i class="fas fa-check-circle"></i> পেমেন্ট কনফার্ম করুন
+                </button>
+            </form>
+        `;
+        
+        modal.style.display = 'flex';
+        
+        document.getElementById('paymentForm').onsubmit = async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('fullName').value;
+            const whatsappNumber = document.getElementById('whatsappNumber').value;
+            const altPhone = document.getElementById('altPhone').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const transactionId = document.getElementById('transactionId').value;
+            const senderNumber = document.getElementById('senderNumber').value;
+            
+            if(!name || !whatsappNumber || !paymentMethod || !transactionId) {
+                showToast("সব তথ্য পূরণ করুন!", "error");
+                return;
+            }
+            
+            if(!whatsappNumber.match(/^01[3-9]\d{8}$/)) {
+                showToast("সঠিক হোয়াটসঅ্যাপ নম্বর দিন (01XXXXXXXXX)", "error");
+                return;
+            }
+            
+            const btn = document.querySelector('.payment-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ভেরিফাই করা হচ্ছে...';
+            btn.disabled = true;
+            
+            const orderData = {
+                orderId: Date.now(),
+                productId: product.id,
+                productName: product.name,
+                price: product.price,
+                driveLink: product.driveLink,
+                customerName: name,
+                whatsappNumber: whatsappNumber,
+                altPhone: altPhone,
+                paymentMethod: paymentMethod,
+                transactionId: transactionId,
+                senderNumber: senderNumber,
+                paymentNumber: PAYMENT_NUMBER,
+                shopName: SHOP_NAME,
+                orderDate: new Date().toISOString(),
+                status: "completed"
+            };
+            
+            try {
+                const ordersRef = ref(database, 'ferdaus_orders/');
+                const newOrderRef = push(ordersRef);
+                await set(newOrderRef, orderData);
+                
+                allOrders.push(orderData);
+                localStorage.setItem('ferdausOrders', JSON.stringify(allOrders));
+                updateOrderCount();
+                
+                sendWhatsAppMessage(whatsappNumber, product.name, product.driveLink);
+                
+                showToast("✅ পেমেন্ট সফল! হোয়াটসঅ্যাপে লিংক পাঠানো হচ্ছে...", "success");
+                closePaymentModal();
+                
+                setTimeout(() => {
+                    showToast(`📱 ${whatsappNumber} নম্বরে হোয়াটসঅ্যাপ মেসেজ ওপেন হয়েছে!`, "success");
+                }, 1500);
+                
+            } catch(error) {
+                console.error("Firebase Error:", error);
+                showToast("পেমেন্ট প্রসেসিং এ সমস্যা! আবার চেষ্টা করুন", "error");
+            }
+            
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> পেমেন্ট কনফার্ম করুন';
+            btn.disabled = false;
+        };
+    };
+    
+    window.showMyOrders = function() {
+        const modal = document.getElementById('ordersModal');
+        const listDiv = document.getElementById('ordersList');
+        
+        if(allOrders.length === 0) {
+            listDiv.innerHTML = '<p style="text-align:center;padding:50px;">😢 এখনো কোনো অর্ডার নেই</p>';
+        } else {
+            listDiv.innerHTML = allOrders.map(order => `
+                <div class="order-item">
+                    <div>
+                        <strong>📦 ${order.productName}</strong><br>
+                        <small>💰 ৳${order.price} | 📅 ${new Date(order.orderDate).toLocaleDateString('bn-BD')}</small><br>
+                        <small><i class="fab fa-whatsapp"></i> ${order.whatsappNumber}</small><br>
+                        <small>🆔 ট্রানজেকশন: ${order.transactionId}</small>
+                    </div>
+                    <a href="${order.driveLink}" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> ভিডিও ডাউনলোড
+                    </a>
+                </div>
+            `).join('');
+        }
+        modal.style.display = 'flex';
+    };
+    
+    function showToast(message, type) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${message}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 5000);
+    }
+    
+    window.closeOrdersModal = () => document.getElementById('ordersModal').style.display = 'none';
+    window.closePaymentModal = () => document.getElementById('paymentModal').style.display = 'none';
+    
+    window.onclick = (e) => {
+        if(e.target.classList.contains('modal')) e.target.style.display = 'none';
+    };
+    
+    function createBackground() {
+        const container = document.getElementById('bgAnimation');
+        for(let i=0; i<25; i++) {
+            const circle = document.createElement('div');
+            circle.className = 'circle';
+            const size = Math.random() * 200 + 60;
+            circle.style.width = size + 'px';
+            circle.style.height = size + 'px';
+            circle.style.left = Math.random() * 100 + '%';
+            circle.style.top = Math.random() * 100 + '%';
+            circle.style.animationDelay = Math.random() * 15 + 's';
+            circle.style.animationDuration = 18 + Math.random() * 12 + 's';
+            container.appendChild(circle);
+        }
+    }
+    
+    displayProducts();
+    updateOrderCount();
+    createBackground();
+</script>
+</body>
+</html>
